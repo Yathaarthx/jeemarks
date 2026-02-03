@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JEE Marks Calculator (PDF Upload)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brandmark large">Eyr0</div>
+    </header>
+
+    <section class="hero">
+      <h1>Upload your PDFs and get a clean score breakdown.</h1>
+
+    </section>
+
+    <section class="layout">
+      <div class="card">
+        <h2>Upload PDFs</h2>
+        <div class="grid">
+          <label class="file">
+            <span>Response Sheet PDF</span>
+            <input id="responseFile" type="file" accept="application/pdf" />
+          </label>
+          <label class="file">
+            <span>Answer Key PDF</span>
+            <input id="answerFile" type="file" accept="application/pdf" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="calcBtn" class="primary" disabled>Calculate Marks</button>
+          <button id="resetBtn" class="ghost">Reset</button>
+        </div>
+        <p class="hint">Your PDFs never leave your device. Parsing happens in your browser.</p>
+      </div>
+
+      <div class="card">
+        <h2>How It Works</h2>
+        <ul class="clean-list">
+          <li>Reads Question IDs, Status, and Chosen Option or Given Answer.</li>
+          <li>Matches against official answer keys (MCQ + numerical).</li>
+          <li>Builds subject‑wise stats and accuracy.</li>
+        </ul>
+        <div class="mini">
+          <div class="mini-card">
+            <span>Correct</span>
+            <strong>+4</strong>
+          </div>
+          <div class="mini-card">
+            <span>Wrong</span>
+            <strong>-1</strong>
+          </div>
+          <div class="mini-card">
+            <span>Unattempted</span>
+            <strong>0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="card hidden">
+      <div class="summary">
+        <div>
+          <h2>Total Score</h2>
+          <div class="score" id="totalScore">0</div>
+          <div class="sub" id="scoreBreakdown">0 correct • 0 wrong • 0 unattempted</div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span>Questions Matched</span>
+            <strong id="matchedCount">0</strong>
+          </div>
+          <div class="stat">
+            <span>Missing in Answer Key</span>
+            <strong id="missingInKey">0</strong>
+          </div>
+          <div class="stat">
+            <span>Missing in Response</span>
+            <strong id="missingInResponse">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="subject">
+        <h2>Subject-wise Analysis</h2>
+        <div class="subject-grid">
+          <div class="table-wrap">
+            <table id="subjectTable">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Score</th>
+                  <th>Correct</th>
+                  <th>Wrong</th>
+                  <th>Unattempted</th>
+                  <th>Accuracy</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Score by Subject</div>
+            <canvas id="subjectChart" width="420" height="240"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <details>
+        <summary>View detailed comparison</summary>
+        <div class="table-wrap">
+          <table id="detailTable">
+            <thead>
+              <tr>
+                <th>Question ID</th>
+                <th>Your Option ID</th>
+                <th>Correct Option ID</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Notes</h2>
+      <ul class="clean-list">
+        <li>This tool expects the standard NTA response sheet format with Question ID, Option IDs, Chosen Option, and Status.</li>
+        <li>Numerical questions are matched using “Given Answer” vs “Correct Answer”.</li>
+        <li>If the parser misses some questions, try re-downloading the PDFs in text form (not scanned images).</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.js" integrity="sha512-fNQh0i5k9C4/Kn+eN6yX1dpM2vlX2t+LbpLzZ0V5pH+3v1yymh1aOQ1C0JgVOn3JfM2qj8GfS8c8Y7ynwD9fNw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="app.js"></script>
+</body>
+</html>
