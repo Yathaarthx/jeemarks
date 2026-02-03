@@ -1,6 +1,6 @@
 # JEE Marks Calculator
 
-A clean, Apple‑inspired web app that calculates your JEE marks from the official response sheet and answer key PDFs. Scoring is +4 for correct, -1 for wrong, and 0 for unattempted. Everything runs locally in your browser.
+A clean web app that calculates your JEE marks from the official response sheet and answer key PDFs. Scoring is +4 for correct, -1 for wrong, and 0 for unattempted. Everything runs locally in your browser.
 
 ## Features
 - PDF upload for response sheet and answer key
@@ -28,10 +28,6 @@ If your PDFs are scanned images (not selectable text), the parser won’t be abl
 - `styles.css` – Apple‑like glassy dark theme
 - `app.js` – PDF parsing, scoring, and chart
 
-## Deploy (Netlify)
-1. Go to Netlify → New site
-2. Drag‑and‑drop the project folder
-3. Done
 
 ## Notes
 - PDFs are processed locally in the browser.
